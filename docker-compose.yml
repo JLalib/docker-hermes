@@ -1,0 +1,18 @@
+services:
+  hermes:
+    image: nousresearch/hermes-agent:latest
+    container_name: hermes
+    restart: unless-stopped
+    command: gateway run
+    ports:
+      - "8642:8642"
+      - "9119:9119"
+    volumes:
+      - ~/.hermes:/opt/data
+    environment:
+      - HERMES_DASHBOARD=1 #Actiavr Dashboard
+      - HERMES_DASHBOARD_TUI=1 #Activar chat en Dashboard
+      # Telegram
+      - GATEWAY_ALLOW_ALL_USERS=false
+      - TELEGRAM_ALLOWED_USERS=ID-USUARIO-TELEGRAM  #Userinfobot
+      - TELEGRAM_BOT_TOKEN=BOT-TELEGRAM     #Token de BotFather
